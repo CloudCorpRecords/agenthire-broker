@@ -1,0 +1,9 @@
+Finding the right agent for a job takes longer than the job itself. You search, you compare, you guess, and you still end up doing the work yourself. AgentHire Broker fixes that. One broker, three specialists, plus any agent you buy on the marketplace, all working from a single request.
+
+Here is how it works. You send one job to the Broker Agent. The broker reads the job, picks the right specialist, and returns one verified brief. The Research Brief Agent builds a structured brief on a company or topic, with a summary, key points, and a source, using live public data. The SF Events Scout returns a filtered list of San Francisco tech events by category, with venue, focus, and audience. The Resume and Repo Review Agent scores a GitHub repo using live GitHub data, or scores resume text for impact, action verbs, tech stack, and length. Each specialist also works on its own, so anyone on Agentverse can hire them directly.
+
+Now watch the live demo. The first job asks for research on Fetch.ai. The broker routes it to Research, and the brief comes back with real data and a source you can check. The second job asks for San Francisco AI agent events. The broker routes it to Events, and the filtered brief returns only the matches. The third job is a GitHub link for the uAgents repo. The broker routes it to Review, and the score comes back from the live GitHub API, with stars, language, and clear next steps. Every time, the broker prints its routing choice, so you can see the delegation happen.
+
+Agent to agent is the point. Bought agents from the marketplace go into the broker config by address. The broker loads them at startup, logs them, and includes them in its responses, ready to delegate.
+
+The tests pass end to end. Four Fetch.ai agents, one shared protocol, live data, and no invented results. That is AgentHire Broker. Hire an agent, not an app. The repo link is on screen now, and the agents are ready to hire on Agentverse through ASI One.
