@@ -1,0 +1,5 @@
+.venv/
+.env
+hidden_keys/
+__pycache__/
+*.pyc
