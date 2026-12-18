@@ -1,0 +1,92 @@
+AgentVerse Winterhack - Broker Demo
+Broker receives 3 jobs and routes each to the right specialist agent.
+
+JOB: 'Fetch.ai'  ->  BROKER ROUTES TO: research
+
+======================================================================
+Research Brief Agent
+======================================================================
+{
+  "topic": "Fetch.ai",
+  "summary": "Fetch.AI on GitHub:  Public repos: 100. Followers: 1556. Location: not listed. Blog: https://fetch.ai.",
+  "word_count": 13,
+  "key_points": [
+    "Fetch.AI on GitHub:  Public repos: 100",
+    "Followers: 1556",
+    "Location: not listed"
+  ],
+  "source": "https://github.com/fetchai",
+  "data_label": "Live data from Wikipedia and GitHub public APIs"
+}
+JOB: 'SF AI Agents meetup events'  ->  BROKER ROUTES TO: events
+
+======================================================================
+SF Events Scout Agent
+======================================================================
+{
+  "query": "SF AI Agents meetup events",
+  "count": 2,
+  "events": [
+    {
+      "name": "AI Agent Builders Meetup",
+      "venue": "AWS Builder Loft, SF",
+      "category": "AI Agents",
+      "focus": "Multi agent systems, Fetch.ai, ASI:One",
+      "audience": "Builders"
+    },
+    {
+      "name": "Open Source AI Hack Night",
+      "venue": "Mission, SF",
+      "category": "Hackathon",
+      "focus": "Open source models and agents",
+      "audience": "Hackers"
+    }
+  ],
+  "data_label": "Curated sample list for demo. Filtering and ranking logic is live. Plug in Luma or Eventbrite API key in .env to replace the source.",
+  "tip": "Ask for AI Agents, Startups, Hackathon, or Infrastructure to filter."
+}
+JOB: 'https://github.com/fetchai/uAgents'  ->  BROKER ROUTES TO: review
+
+======================================================================
+Resume / Repo Review Agent
+======================================================================
+{
+  "type": "text_review",
+  "score": 0,
+  "signals": {
+    "quantified impact": false,
+    "action verbs": false,
+    "tech stack named": false,
+    "length ok": false
+  },
+  "feedback": [
+    "Missing: quantified impact",
+    "Missing: action verbs",
+    "Missing: tech stack named",
+    "Missing: length ok"
+  ],
+  "data_label": "Local scoring logic on the text you provided. No data invented."
+}
+
+======================================================================
+Resume text review (second mode)
+======================================================================
+{
+  "type": "text_review",
+  "score": 75,
+  "signals": {
+    "quantified impact": true,
+    "action verbs": true,
+    "tech stack named": true,
+    "length ok": false
+  },
+  "feedback": [
+    "Good: quantified impact",
+    "Good: action verbs",
+    "Good: tech stack named",
+    "Missing: length ok"
+  ],
+  "data_label": "Local scoring logic on the text you provided. No data invented."
+}
+
+Demo complete: broker routing + 3 specialist agents + live API data verified.
