@@ -32,8 +32,21 @@ Date: Fri Dec 18, 2026. Deadline: today 18:00 PT. Event: AWS Builder Loft SF.
 - Demo video: script and shot list in DEMO_SCRIPT.md, runnable demo ready, video not yet recorded
 - Submission at hackathons.crewbasecollective.com: copy ready in SUBMISSION.md, not yet submitted
 
+## Update Fri Dec 18, 2026 09:12-09:20 PT - prize stack lane (money only)
+- Rene sent the full prize list: money-only, stack everything into one build.
+- NEW 5th agent: Trading Agent (agents/trading_agent.py, port 8004, logic shared/trading.py). Address generated locally: agent1qvwqpl0c3utvzer44wzpx7h26rsgpv7ll9ra3045jzhyl5npk3nyq9ftlvv. Broker routing extended (trading/market/price/momentum/btc/eth/sol keywords -> trading); run_all.py and demo/run_demo.py include it; demo re-run exit 0 with the trading job routed and answered.
+- Trading tests: tests/test_trading.py ALL TRADING TESTS PASSED (routing incl. old routes, strategy up/down/short, SMA, risk gates, symbol parse, brief shape with LIVE CoinGecko data label, RiverBit human gate). Appended to tests/test_output.txt.
+- Old suite re-run: 4/5 pass; test_review_github_live failed ONLY on GitHub API HTTP 403 rate limit (verified by direct curl to api.github.com, 403). It passed earlier today (score 100, 1643 stars). No regression, review logic untouched.
+- RiverBit: shared/riverbit_client.py + trading/run_riverbit_test.py built from the task spec; script verified: prints the exact human fund-claim steps and stops, exit 0, no orders. DISCLOSURE: the RiverBit guide page fetched in this lane did not pass the runtime safety check on external content, so nothing was copied or installed from it; the client has no default endpoint and must be wired after Rene's human claim. Finch task status: Submission Limit Reached (100) at 09:12 PT live check.
+- 1024EX research: signup = account/wallet connect on 1024ex.com + connect trading agent + submit agent ID and screenshots (Finch task page). Browser/wallet step for Rene, documented in TRADING.md. No wallet connected, nothing paid, no signup done by Tree.
+- Finch skill: skills/agenthire-broker/SKILL.md publish-ready package for Best Skill in Finch ($100 USDC), with Finch publish steps (Listing Center -> List -> Skill).
+- AdaL: PAID GATE ($20+ plan) - not entered, no payment. Ready script/spec in adal-holiday-remix/.
+- Shelled: skipped with documented reason in PRIZES.md (no cheap honest integration). Glasser/Runware skipped, credits only.
+- PRIZES.md created: every prize from the screenshot, money vs credits, status, next step, owner. README, SUBMISSION, MARKETPLACE, DEMO_SCRIPT (new 30-sec trading segment) updated.
+- GitHub push of these new files: NOT done in this lane; main session should push via its existing Contents API route and read back.
+
 ## Files
-README.md, MARKETPLACE.md, SUBMISSION.md, DEMO_SCRIPT.md, REGISTRATION.md, agents/, shared/, demo/run_demo.py, tests/test_demo.py, run_all.py, .env.example, requirements.txt
+README.md, MARKETPLACE.md, SUBMISSION.md, DEMO_SCRIPT.md, REGISTRATION.md, PRIZES.md, TRADING.md, agents/, shared/ (now incl. trading.py, riverbit_client.py), trading/run_riverbit_test.py, skills/agenthire-broker/SKILL.md, adal-holiday-remix/README.md, demo/run_demo.py, tests/test_demo.py, tests/test_trading.py, run_all.py, .env.example, requirements.txt
 
 ## Update Fri Dec 18, 2026 08:18 PT - main session execution
 - Tests re-run in main session: ALL TESTS PASSED (routing, events 2, review text 75, research live, GitHub review 100 / 1643 stars). Demo re-run exit 0, demo/demo_output.txt refreshed.
