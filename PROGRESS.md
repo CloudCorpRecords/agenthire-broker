@@ -34,3 +34,7 @@ Date: Fri Dec 18, 2026. Deadline: today 18:00 PT. Event: AWS Builder Loft SF.
 
 ## Files
 README.md, MARKETPLACE.md, SUBMISSION.md, DEMO_SCRIPT.md, REGISTRATION.md, agents/, shared/, demo/run_demo.py, tests/test_demo.py, run_all.py, .env.example, requirements.txt
+
+## Update Fri Dec 18, 2026 08:18 PT - main session execution
+- Tests re-run in main session: ALL TESTS PASSED (routing, events 2, review text 75, research live, GitHub review 100 / 1643 stars). Demo re-run exit 0, demo/demo_output.txt refreshed.
+- GitHub push VERIFIED by read-back: all 26 files uploaded via Contents API (HTTP 201 each), repo page read back public at https://github.com/CloudCorpRecords/agenthire-broker - 26 commits, README renders, root file list complete (agents/, demo/, shared/, tests/, all docs).
