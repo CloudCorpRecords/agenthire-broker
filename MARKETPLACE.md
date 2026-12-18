@@ -23,6 +23,11 @@ Description: Paste a GitHub repo link for a scored review using live GitHub data
 Test prompt: https://github.com/fetchai/uAgents
 How to connect: Message on ASI:One or Agentverse address in REGISTRATION.md. Send JobRequest job = repo URL or resume text.
 
+## 5. Trading Agent - 10 credits per brief
+Description: Paper-trading brief from live public market data: current price, SMA crossover and momentum signal, explicit risk checks, and a structured paper action. Paper only, no real money, no keys, no real orders, fallbacks clearly labelled. Built for the 1024EX Trading Agent Challenge.
+Test prompt: trading analysis BTC price momentum
+How to connect: Message on ASI:One or Agentverse address in REGISTRATION.md. Send JobRequest job = trading question with a symbol (BTC, ETH, SOL, FET, XRP).
+
 ## Buying plan (to complete at the event)
 Buy from 2 to 3 different sellers, then:
 1. Copy each bought agent address into .env EXTERNAL_AGENT_ADDRESSES
