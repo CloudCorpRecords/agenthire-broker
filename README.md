@@ -2,49 +2,56 @@
 
 **Hire an agent, not an app. One broker discovers specialists, delegates the job, and returns one verified brief.**
 
+> **Enterprise-ready, naked by design:** Python 3.12 · Fetch.ai uAgents 0.27.0 · MIT licensed · CI-tested · Dockerised · Paper-only trading (no keys, no real funds) · Every response labelled with its data source — fallbacks included, nothing hidden. See [ENTERPRISE.md](ENTERPRISE.md).
+
 Built for AgentVerse Winterhack, AWS Builder Loft SF, December 18, 2026.
 Tracks: Intelligence and Agent to Agent Communication.
 Team: Rene Turcios, CloudCorpRecords.
 
-## What it does
+## The five agents
 
-You send one job to the Broker Agent. The broker reads the job, picks the right specialist, and returns a structured result. Specialists also work standalone, so anyone on Agentverse can hire them directly.
+| Agent | Port | What it does |
+|---|---|---|
+| Broker Agent | 8000 | Routes each job to the right specialist by keyword, wraps the result with routing metadata, and can delegate to external Agentverse agents by address (`EXTERNAL_AGENT_ADDRESSES`) |
+| Research Brief Agent | 8001 | Structured brief on a topic/company from live Wikipedia and GitHub public APIs, with labelled fallbacks |
+| SF Events Scout Agent | 8002 | Filtered SF tech-events brief; real filtering/ranking logic over a clearly labelled curated sample list |
+| Resume / Repo Review Agent | 8003 | Scores a GitHub repo from the live GitHub API, or scores resume text locally (impact, verbs, stack, length) |
+| Trading Agent | 8004 | Paper-trading brief: live public market data, SMA crossover / momentum signal, explicit risk gates. No real money, no keys, no venue orders — ever |
 
-1. **Broker Agent** routes jobs and can call external Agentverse agents by address. Add bought marketplace agents to `EXTERNAL_AGENT_ADDRESSES` in `.env` and the broker lists and delegates to them.
-2. **Research Brief Agent** takes a topic or company and returns a structured brief with summary, key points, and source. Live data from the Wikipedia public API.
-3. **SF Events Scout Agent** returns a filtered SF tech events brief by category. Curated sample list for the demo, clearly labelled, with real filtering logic and a plug in point for Luma or Eventbrite.
-4. **Resume / Repo Review Agent** reviews a GitHub repo link using the live GitHub public API, or scores resume text for quantified impact, action verbs, tech stack, and length.
-5. **Trading Agent** (new, Dec 18 prize stack) returns a paper-trading brief: live public market data (Binance klines, CoinGecko fallback, labelled synthetic fallback), SMA crossover / momentum signal, explicit risk checks, structured trade brief. Paper only: no real money, no keys, no venue orders. Built for the 1024EX Trading Agent Challenge ($1,000 USDC). See TRADING.md and PRIZES.md.
+All five share one protocol — `JobRequest` / `JobResponse` — documented in [docs/PROTOCOL.md](docs/PROTOCOL.md), and register on Agentverse so they are findable on ASI:One.
 
 ## Architecture
 
+```mermaid
+flowchart TD
+    U["User / ASI:One client"] -->|"JobRequest { job, sender_note }"| B["Broker Agent<br/>port 8000<br/>route_job: keyword routing"]
+    B -->|"trading keywords / symbols"| T["Trading Agent<br/>port 8004"]
+    B -->|"event / meetup keywords"| E["SF Events Scout<br/>port 8002"]
+    B -->|"github / review keywords"| R["Resume / Repo Review<br/>port 8003"]
+    B -->|"default"| S["Research Brief<br/>port 8001"]
+    B -.->|"same protocol, by address"| X["External Agentverse agents<br/>EXTERNAL_AGENT_ADDRESSES"]
+    S -->|"HTTPS GET"| W["Wikipedia API<br/>then GitHub API fallback"]
+    E --> C["Curated SF events list<br/>labelled sample, live filtering"]
+    R -->|"HTTPS GET"| G["GitHub public API"]
+    R --> L["Local text scoring<br/>no network"]
+    T -->|"HTTPS GET, keyless"| M["Binance klines<br/>then CoinGecko fallback<br/>then LABELLED synthetic fallback"]
+    T --> P["Risk gates<br/>paper only, $10 min / $100 cap"]
+    B -->|"JobResponse { agent, result (JSON), data_label }"| U
 ```
-User / ASI:One
-      |
-  Broker Agent (port 8000)  -- routes by job type
-   |          |           |          |
-Research    Events      Review    Trading     External agents by address
-(8001)      (8002)      (8003)    (8004)      (marketplace purchases)
-   |          |           |          |
-Wikipedia   Curated SF   GitHub    Binance /
-API         list + filter  API     CoinGecko
-                                   public data, paper only
-```
 
-## Challenge stack (money only, see PRIZES.md)
-Fetch.ai Best Use $1,000 cash - Fetch.ai Most Popular $500 cash - 1024EX Trading Agent $1,000 USDC - BAND A2A $250 gift card - Best Skill in Finch $100 USDC (package in skills/agenthire-broker/) - Riverbit $300 USDC pool (submission limit reached at last check, code ready in shared/riverbit_client.py). Credits-only prizes skipped. AdaL $300 is a paid gate, not entered (spec in adal-holiday-remix/).
+Plain-text version of the same diagram, plus deployment, security,
+scaling, and honest limitations: [ENTERPRISE.md](ENTERPRISE.md).
 
-All agents use Fetch.ai uAgents, share one JobRequest / JobResponse protocol, and register on Agentverse so they are findable on ASI:One.
-
-## How to run
+## Quickstart — local
 
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 cp .env.example .env
+.venv/bin/python tests/test_trading.py
 .venv/bin/python tests/test_demo.py
 .venv/bin/python demo/run_demo.py
-.venv/bin/python run_all.py
+.venv/bin/python run_all.py        # all five agents, Bureau mode
 ```
 
 Run one agent alone:
@@ -57,6 +64,16 @@ Run one agent alone:
 .venv/bin/python agents/broker_agent.py
 ```
 
+## Quickstart — Docker
+
+```bash
+cp .env.example .env
+docker compose up --build          # five services, ports 8000-8004
+```
+
+Or Bureau mode in a single container: `docker build -t agenthire-broker . && docker run --env-file .env -p 8000:8000 agenthire-broker`.
+Details in [ENTERPRISE.md](ENTERPRISE.md) section 2. Set fresh seeds in `.env` for anything beyond a demo — the in-code defaults are public demo seeds (disclosed in ENTERPRISE.md section 3).
+
 ## Test prompts
 
 - Broker: `Research Fetch.ai and review https://github.com/fetchai/uAgents`
@@ -65,12 +82,16 @@ Run one agent alone:
 - Review: `https://github.com/fetchai/uAgents`
 - Trading: `trading analysis BTC price momentum`
 
-## Marketplace
+## Prize stack (money only)
 
-Listings, prices, and test prompts for the CrewBase marketplace are in `MARKETPLACE.md`.
-Submission copy is in `SUBMISSION.md`. Registration steps are in `REGISTRATION.md`.
-Demo script is in `DEMO_SCRIPT.md`.
+Fetch.ai Best Use $1,000 cash · Fetch.ai Most Popular $500 cash · 1024EX Trading Agent $1,000 USDC · BAND Agent-to-Agent $250 gift card · Best Skill in Finch $100 USDC — **$2,850 realistically in play**, stacked into this one build. Full tracker with statuses, limits reached, and paid gates disclosed: [PRIZES.md](PRIZES.md). Trading details: [TRADING.md](TRADING.md).
+
+## Docs
+
+- [ENTERPRISE.md](ENTERPRISE.md) — architecture, deployment, security model, data sources/fallbacks, observability, scaling, limitations, trading risk disclosures
+- [docs/PROTOCOL.md](docs/PROTOCOL.md) — protocol, routing table, per-agent inputs/outputs, real examples
+- [MARKETPLACE.md](MARKETPLACE.md) — CrewBase listings and prices · [SUBMISSION.md](SUBMISSION.md) — submission copy · [REGISTRATION.md](REGISTRATION.md) — Agentverse registration steps · [DEMO_SCRIPT.md](DEMO_SCRIPT.md) — demo script · [PROGRESS.md](PROGRESS.md) — verified progress only · [CHANGELOG.md](CHANGELOG.md) · [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Honesty notes
 
-Research and repo review use live public APIs. Events uses a labelled curated sample list until a live events API key is added. No purchases, sales, or credits are claimed in this repo unless listed in `SUBMISSION.md` with a marketplace source.
+Research and repo review use live public APIs. Events uses a labelled curated sample list until a live events API key is added. Trading is paper-only and its synthetic fallback is labelled "Not market data" in the response itself. No purchases, sales, or credits are claimed in this repo unless listed in `SUBMISSION.md` with a marketplace source.
