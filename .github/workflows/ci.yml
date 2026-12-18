@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # Blocking: trading suite (strategy, risk gates, routing, RiverBit
+      # human gate). The one live call in it (trading_brief) tolerates
+      # unreachable market APIs via its labelled synthetic fallback.
+      - name: Run trading tests (blocking)
+        run: python tests/test_trading.py
+
+      # Blocking: every test in the demo suite EXCEPT the live GitHub
+      # API test (see the non-blocking step below).
+      - name: Run demo tests except live GitHub (blocking)
+        run: |
+          python - <<'PY'
+          import sys
+          sys.path.insert(0, "tests")
+          import test_demo
+          test_demo.test_route()
+          test_demo.test_events()
+          test_demo.test_review_text()
+          test_demo.test_research_live()
+          print("BLOCKING DEMO TESTS PASSED")
+          PY
+
+      # Non-blocking: test_review_github_live calls the unauthenticated
+      # GitHub public API, which rate-limits by IP (HTTP 403) — including
+      # shared CI runner IPs. A failure here is a third-party rate limit,
+      # not a code regression, so it must not fail the build. It passed
+      # locally on Dec 18, 2026 (score 100, 1643 stars for
+      # fetchai/uAgents); see PROGRESS.md.
+      - name: Run live GitHub API test (non-blocking, may rate-limit)
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import sys
+          sys.path.insert(0, "tests")
+          import test_demo
+          test_demo.test_review_github_live()
+          PY
