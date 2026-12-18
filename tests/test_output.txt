@@ -24,3 +24,25 @@ api.github.com returned HTTP 403 (unauthenticated rate limit on this VM,
 verified by direct curl). It passed earlier today (score 100, 1643 stars,
 recorded above and in PROGRESS.md). No code regression: the review logic
 is unchanged; the failure is the live GitHub rate limit.
+
+=====TEST TRADING=====
+PASS trading routing + old routes intact
+PASS strategy uptrend HOLD_LONG_BIAS 106.0 101.5
+PASS strategy downtrend HOLD
+PASS strategy short series HOLD
+PASS sma
+PASS risk checks
+PASS symbol parse
+PASS trading brief shape | label: Live data from CoinGecko public API (no key, read only) | price: 45663.5266
+PASS riverbit human gate + 5 limit tests defined
+
+ALL TRADING TESTS PASSED
+
+=====TEST DEMO (enterprise run 2026-12-18)=====
+PASS routing
+PASS events 2
+PASS review text score 75
+PASS research live, words: 14
+PASS github review score 100 stars 1644
+
+ALL TESTS PASSED
