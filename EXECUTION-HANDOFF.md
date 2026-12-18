@@ -41,3 +41,11 @@ Record verified startup lines / Almanac or proxy errors exactly once in PROGRESS
 
 ## Step 3 - Demo video
 Do NOT generate a fake video. Record screen in the M1 lane using DEMO_SCRIPT.md shot list + DEMO_NARRATION.txt (ready to read or TTS), showing the fresh demo_output from Step 2 and tests passing.
+
+
+## Addendum - Dec 18 prize-stack lane (this lane DID run code successfully, no flag tripped)
+Verified in-lane: tests/test_trading.py ALL PASSED, demo re-run exit 0, RiverBit run script stops at human step exit 0, trading agent imports and its address is agent1qvwqpl0c3utvzer44wzpx7h26rsgpv7ll9ra3045jzhyl5npk3nyq9ftlvv.
+Main session still owes: push the NEW/CHANGED files via the Step 1 Contents API route and read back:
+NEW: PRIZES.md, TRADING.md, agents/trading_agent.py, shared/trading.py, shared/riverbit_client.py, trading/run_riverbit_test.py, tests/test_trading.py, skills/agenthire-broker/SKILL.md, adal-holiday-remix/README.md
+CHANGED: README.md, SUBMISSION.md, PROGRESS.md, MARKETPLACE.md, DEMO_SCRIPT.md, EXECUTION-HANDOFF.md, agents/broker_agent.py, shared/logic.py, run_all.py, demo/run_demo.py, demo/demo_output.txt, tests/test_output.txt
+Note: old test suite's GitHub-live test currently fails on api.github.com HTTP 403 rate limit (VM-wide, verified by curl); re-run tests/test_demo.py later before claiming all-pass in the submission.
