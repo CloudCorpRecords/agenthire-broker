@@ -50,21 +50,20 @@ JOB: 'https://github.com/fetchai/uAgents'  ->  BROKER ROUTES TO: review
 Resume / Repo Review Agent
 ======================================================================
 {
-  "type": "text_review",
-  "score": 0,
-  "signals": {
-    "quantified impact": false,
-    "action verbs": false,
-    "tech stack named": false,
-    "length ok": false
-  },
+  "type": "github_repo",
+  "repo": "fetchai/uAgents",
+  "score": 100,
+  "stars": 1644,
+  "forks": 361,
+  "language": "Python",
+  "description": "A fast and lightweight framework for creating decentralized agents with ease.",
+  "open_issues": 63,
   "feedback": [
-    "Missing: quantified impact",
-    "Missing: action verbs",
-    "Missing: tech stack named",
-    "Missing: length ok"
+    "Has a clear description",
+    "Licensed",
+    "Primary language: Python"
   ],
-  "data_label": "Local scoring logic on the text you provided. No data invented."
+  "data_label": "Live data from GitHub public API"
 }
 JOB: 'trading analysis BTC price momentum'  ->  BROKER ROUTES TO: trading
 
@@ -73,27 +72,27 @@ Trading Agent (paper only)
 ======================================================================
 {
   "symbol": "BTC",
-  "last_price": 45314.7103,
+  "last_price": 45663.9311,
   "candles_used": 60,
   "signal": {
-    "signal": "HOLD",
-    "reason": "fast SMA below slow SMA, downtrend, no fresh cross",
-    "fast_sma": 44736.432,
-    "slow_sma": 44831.3584,
-    "momentum_pct_slow_window": -1.353
+    "signal": "BUY",
+    "reason": "fast SMA crossed above slow SMA (golden cross)",
+    "fast_sma": 45041.7481,
+    "slow_sma": 44824.6767,
+    "momentum_pct_slow_window": -0.032
   },
   "risk": {
-    "approved": false,
+    "approved": true,
     "checks": {
       "paper_only": true,
       "order_within_cap": true,
       "order_above_minimum": true,
       "drawdown_within_limit": true,
-      "actionable_signal": false
+      "actionable_signal": true
     },
     "note": "Paper trading only. No real money, no keys, no venue order is ever sent by this agent."
   },
-  "paper_action": "NO PAPER TRADE (risk or signal gate)",
+  "paper_action": "PAPER BUY",
   "paper_order_usd": 20.0,
   "data_label": "Live data from CoinGecko public API (no key, read only)",
   "venue_note": "Built for the 1024EX Trading Agent Challenge concept (prediction / trading agent on testnet). This agent reads public data and paper trades only; connecting it to 1024EX requires Rene to sign up / connect a wallet on 1024ex.com in a browser (see PRIZES.md)."
