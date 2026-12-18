@@ -149,6 +149,7 @@ def review_repo_or_text(text: str) -> dict:
 
 def route_job(job: str) -> str:
     j = (job or "").lower()
+    if any(k in j for k in ["trading", "trade", "market price", "price of", "momentum", "paper trade", "btc", "eth", "sol", "crypto price"]): return "trading"
     if any(k in j for k in ["event", "meetup", "sf ", "san francisco"]): return "events"
     if any(k in j for k in ["github", "repo", "resume", "review", "cv"]): return "review"
     return "research"
