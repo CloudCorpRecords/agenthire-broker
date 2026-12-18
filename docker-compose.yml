@@ -1,0 +1,56 @@
+# AgentHire Broker — one service per agent (standalone mode).
+# Usage:
+#   cp .env.example .env   # set fresh seeds before any real deployment
+#   docker compose up --build
+# Each service runs a single agent file on its own port, matching
+# docs/PROTOCOL.md. Configuration comes from .env (never committed).
+services:
+  broker:
+    build: .
+    command: ["python", "agents/broker_agent.py"]
+    env_file: .env
+    environment:
+      AGENT_PORT: "8000"
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  research:
+    build: .
+    command: ["python", "agents/research_agent.py"]
+    env_file: .env
+    environment:
+      AGENT_PORT: "8001"
+    ports:
+      - "8001:8001"
+    restart: unless-stopped
+
+  events:
+    build: .
+    command: ["python", "agents/events_agent.py"]
+    env_file: .env
+    environment:
+      AGENT_PORT: "8002"
+    ports:
+      - "8002:8002"
+    restart: unless-stopped
+
+  review:
+    build: .
+    command: ["python", "agents/review_agent.py"]
+    env_file: .env
+    environment:
+      AGENT_PORT: "8003"
+    ports:
+      - "8003:8003"
+    restart: unless-stopped
+
+  trading:
+    build: .
+    command: ["python", "agents/trading_agent.py"]
+    env_file: .env
+    environment:
+      AGENT_PORT: "8004"
+    ports:
+      - "8004:8004"
+    restart: unless-stopped
