@@ -6,4 +6,6 @@ Now watch the live demo. The first job asks for research on Fetch.ai. The broker
 
 Agent to agent is the point. Bought agents from the marketplace go into the broker config by address. The broker loads them at startup, logs them, and includes them in its responses, ready to delegate.
 
-The tests pass end to end. Four Fetch.ai agents, one shared protocol, live data, and no invented results. That is AgentHire Broker. Hire an agent, not an app. The repo link is on screen now, and the agents are ready to hire on Agentverse through ASI One.
+The fourth job is new today. It asks for a trading analysis of Bitcoin. The broker routes it to our new Trading Agent, built for the 1024EX Trading Agent Challenge. It pulls live public market data, runs a moving average crossover strategy with risk checks, and returns a paper trade brief. Paper only. No real money, and no keys.
+
+The tests pass end to end. Five Fetch.ai agents, one shared protocol, live data, and no invented results. That is AgentHire Broker. Hire an agent, not an app. The repo link is on screen now, and the agents are ready to hire on Agentverse through ASI One.
