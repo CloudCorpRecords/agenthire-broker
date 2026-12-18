@@ -8,6 +8,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from uagents import Agent, Context
 from shared.models import JobRequest, JobResponse
 from shared.logic import research_brief, events_brief, review_repo_or_text, route_job
+from shared.trading import trading_brief
 
 # Addresses are filled at runtime when running via Bureau (run_all.py injects them)
 # or via env vars RESEARCH_ADDRESS / EVENTS_ADDRESS / REVIEW_ADDRESS
@@ -27,7 +28,9 @@ async def handle(ctx: Context, sender: str, msg: JobRequest):
     ctx.logger.info(f"Broker routing '{msg.job[:60]}' -> {route}")
     # In Bureau mode all agents share one process; broker calls logic directly for the
     # local demo and also supports true A2A forwarding when addresses are configured.
-    if route == "events":
+    if route == "trading":
+        result = trading_brief(msg.job); label = result.get("data_label", ""); name = "trading-agent"
+    elif route == "events":
         result, label = events_brief(msg.job), "events"
         name = "sf-events-scout-agent"
     elif route == "review":
