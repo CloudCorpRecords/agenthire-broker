@@ -8,14 +8,13 @@ Research Brief Agent
 ======================================================================
 {
   "topic": "Fetch.ai",
-  "summary": "Fetch.AI on GitHub:  Public repos: 100. Followers: 1556. Location: not listed. Blog: https://fetch.ai.",
-  "word_count": 13,
+  "summary": "No Wikipedia summary found for this exact topic. Try a company or technology name.",
+  "word_count": 14,
   "key_points": [
-    "Fetch.AI on GitHub:  Public repos: 100",
-    "Followers: 1556",
-    "Location: not listed"
+    "No Wikipedia summary found for this exact topic",
+    "Try a company or technology name."
   ],
-  "source": "https://github.com/fetchai",
+  "source": "https://en.wikipedia.org",
   "data_label": "Live data from Wikipedia and GitHub public APIs"
 }
 JOB: 'SF AI Agents meetup events'  ->  BROKER ROUTES TO: events
@@ -67,6 +66,38 @@ Resume / Repo Review Agent
   ],
   "data_label": "Local scoring logic on the text you provided. No data invented."
 }
+JOB: 'trading analysis BTC price momentum'  ->  BROKER ROUTES TO: trading
+
+======================================================================
+Trading Agent (paper only)
+======================================================================
+{
+  "symbol": "BTC",
+  "last_price": 45314.7103,
+  "candles_used": 60,
+  "signal": {
+    "signal": "HOLD",
+    "reason": "fast SMA below slow SMA, downtrend, no fresh cross",
+    "fast_sma": 44736.432,
+    "slow_sma": 44831.3584,
+    "momentum_pct_slow_window": -1.353
+  },
+  "risk": {
+    "approved": false,
+    "checks": {
+      "paper_only": true,
+      "order_within_cap": true,
+      "order_above_minimum": true,
+      "drawdown_within_limit": true,
+      "actionable_signal": false
+    },
+    "note": "Paper trading only. No real money, no keys, no venue order is ever sent by this agent."
+  },
+  "paper_action": "NO PAPER TRADE (risk or signal gate)",
+  "paper_order_usd": 20.0,
+  "data_label": "Live data from CoinGecko public API (no key, read only)",
+  "venue_note": "Built for the 1024EX Trading Agent Challenge concept (prediction / trading agent on testnet). This agent reads public data and paper trades only; connecting it to 1024EX requires Rene to sign up / connect a wallet on 1024ex.com in a browser (see PRIZES.md)."
+}
 
 ======================================================================
 Resume text review (second mode)
@@ -89,4 +120,4 @@ Resume text review (second mode)
   "data_label": "Local scoring logic on the text you provided. No data invented."
 }
 
-Demo complete: broker routing + 3 specialist agents + live API data verified.
+Demo complete: broker routing + 4 specialist agents + live API data verified.
